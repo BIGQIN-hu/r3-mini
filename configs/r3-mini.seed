@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# OpenWrt 25.12.2 configuration seed for Banana Pi BPI-R3 Mini
+#
+# The workflow copies this file to openwrt/.config and runs `make defconfig`,
+# which fills in all normal dependencies and the device's default packages.
+# Only options that differ from the target defaults need to be listed here.
+# ---------------------------------------------------------------------------
+
+# Target: MediaTek Filogic 830, device id bananapi_bpi-r3-mini.
+CONFIG_TARGET_mediatek=y
+CONFIG_TARGET_mediatek_filogic=y
+CONFIG_TARGET_mediatek_filogic_DEVICE_bananapi_bpi-r3-mini=y
+
+# Image types: Squashfs upgrade image plus the initramfs recovery image.
+# The device's default package set (Wi-Fi/Filogic firmware, USB3, fan,
+# EEPROM, Ethernet PHY firmware, ext4/f2fs tools, etc.) is selected
+# automatically by the device definition above.
+CONFIG_TARGET_ROOTFS_SQUASHFS=y
+CONFIG_TARGET_ROOTFS_INITRAMFS=y
+
+# LuCI web interface and Simplified Chinese translations.
+CONFIG_PACKAGE_luci=y
+CONFIG_PACKAGE_luci-app-firewall=y
+CONFIG_PACKAGE_luci-app-package-manager=y
+CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
+CONFIG_PACKAGE_luci-i18n-firewall-zh-cn=y
+CONFIG_PACKAGE_luci-i18n-package-manager-zh-cn=y
+
+# ---------------------------------------------------------------------------
+# Optional extras: remove the leading "# " to enable an option.
+# All names below exist in the official OpenWrt 25.12.2 feeds for this target.
+# The workflow stops before compiling if a requested package is not accepted.
+#
+# LuCI apps (enable the matching zh-cn language pack as well):
+# CONFIG_PACKAGE_luci-app-ttyd=y
+# CONFIG_PACKAGE_luci-i18n-ttyd-zh-cn=y
+# CONFIG_PACKAGE_luci-app-upnp=y
+# CONFIG_PACKAGE_luci-i18n-upnp-zh-cn=y
+# CONFIG_PACKAGE_luci-app-wol=y
+# CONFIG_PACKAGE_luci-i18n-wol-zh-cn=y
+# CONFIG_PACKAGE_luci-app-sqm=y
+# CONFIG_PACKAGE_luci-i18n-sqm-zh-cn=y
+# CONFIG_PACKAGE_luci-app-ddns=y
+# CONFIG_PACKAGE_luci-i18n-ddns-zh-cn=y
+# CONFIG_PACKAGE_luci-app-statistics=y
+# CONFIG_PACKAGE_luci-i18n-statistics-zh-cn=y
+#
+# Command-line tools:
+# CONFIG_PACKAGE_htop=y
+# CONFIG_PACKAGE_curl=y
+# CONFIG_PACKAGE_nano=y
+# CONFIG_PACKAGE_bash=y
+# CONFIG_PACKAGE_tcpdump=y
+# CONFIG_PACKAGE_wget-ssl=y
+# CONFIG_PACKAGE_openssh-sftp-server=y
+#
+# To add another package from the official feeds, follow this pattern:
+# CONFIG_PACKAGE_<package-name>=y
+# ---------------------------------------------------------------------------
